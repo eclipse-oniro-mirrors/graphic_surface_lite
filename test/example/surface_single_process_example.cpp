@@ -310,7 +310,7 @@ void RunFreshWrapperChecks()
     // Closed format domain (SetFrame rejection paths).
     GraphicFrame badFrame = { .format = GRAPHIC_FRAME_FORMAT_NONE, .chunkCount = 1 };
     badFrame.chunks[0] = MakeChunk(nullptr, 16); // 16: dummy segment size (bytes)
-    badFrame.format = static_cast<GraphicFrameFormat>(GRAPHIC_FRAME_FORMAT_H264 + 1);
+    badFrame.format = static_cast<GraphicFrameFormat>(GRAPHIC_FRAME_FORMAT_MAX);
     CHECK(fresh->SetFrame(badFrame) == -1, "S0: out-of-domain format rejected");
     badFrame.format = GRAPHIC_FRAME_FORMAT_JPEG;
     badFrame.chunkCount = 0;
