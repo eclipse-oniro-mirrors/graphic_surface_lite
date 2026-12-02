@@ -370,7 +370,7 @@ public:
      */
     int32_t SetFrame(const GraphicFrame& frame) override
     {
-        if (frame.format > GRAPHIC_FRAME_FORMAT_H264) {
+        if (frame.format >= GRAPHIC_FRAME_FORMAT_MAX) {
             GRAPHIC_LOGD("Invalid frame format %u.", static_cast<uint32_t>(frame.format));
             return -1;
         }
